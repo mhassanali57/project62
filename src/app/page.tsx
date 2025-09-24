@@ -1,103 +1,129 @@
-import Image from "next/image";
+// app/page.tsx
+"use client";
 
-export default function Home() {
+import React from "react";
+
+const BlogPage = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <main className="min-h-screen flex flex-col">
+      {/* Hero Section */}
+      <section className="relative w-full h-[60vh] flex items-center justify-center text-center text-white">
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&h=900&fit=crop"
+          alt="Blog Banner"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div className="relative z-10 px-6">
+          <h1 className="text-5xl font-extrabold mb-4">Hassan’s Blog</h1>
+          <p className="text-lg max-w-2xl mx-auto">
+            Thoughts, tutorials, and insights on web development, design, and
+            technology.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      </section>
+
+      {/* Featured Post */}
+      <section className="px-8 py-20 bg-gray-50">
+        <h2 className="text-3xl font-bold text-center mb-12">Featured Post</h2>
+        <div className="max-w-5xl mx-auto bg-white shadow-lg rounded-2xl overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=600&fit=crop"
+            alt="Featured Post"
+            className="w-full h-72 object-cover"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <div className="p-8">
+            <h3 className="text-2xl font-bold mb-4">
+              Why Next.js is the Future of Web Development
+            </h3>
+            <p className="text-gray-600 mb-6">
+              Next.js has quickly become one of the most popular frameworks for
+              building React applications. In this post, I share why I think it’s
+              the best choice for modern web developers.
+            </p>
+            <a
+              href="#"
+              className="text-indigo-600 font-semibold hover:underline"
+            >
+              Read More →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Recent Posts */}
+      <section className="px-8 py-20 bg-white">
+        <h2 className="text-3xl font-bold text-center mb-12">Recent Posts</h2>
+        <div className="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+          {[
+            {
+              title: "10 Tips to Improve Your UI Design",
+              desc: "Simple ways to make your user interfaces look clean and modern.",
+              img: "https://images.unsplash.com/photo-1581276879432-15a19d654956?w=600&h=400&fit=crop",
+            },
+            {
+              title: "Getting Started with Tailwind CSS",
+              desc: "A beginner’s guide to building responsive designs faster with Tailwind.",
+              img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop",
+            },
+            {
+              title: "The Power of Teaching in Tech",
+              desc: "How sharing knowledge can improve your own skills as a developer.",
+              img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop",
+            },
+          ].map((post, i) => (
+            <div
+              key={i}
+              className="bg-gray-50 rounded-2xl shadow hover:shadow-xl transition overflow-hidden"
+            >
+              <img
+                src={post.img}
+                alt={post.title}
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
+                <p className="text-gray-600 mb-4">{post.desc}</p>
+                <a
+                  href="#"
+                  className="text-indigo-600 font-semibold hover:underline"
+                >
+                  Read More →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Newsletter Signup */}
+      <section className="px-8 py-20 bg-gradient-to-r from-indigo-600 to-purple-600 text-center text-white">
+        <h2 className="text-3xl font-bold mb-6">Subscribe to My Newsletter</h2>
+        <p className="mb-6 text-lg">
+          Get the latest articles, tutorials, and insights delivered straight to
+          your inbox.
+        </p>
+        <form className="max-w-lg mx-auto flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            className="flex-1 p-3 rounded-lg text-gray-800"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+          <button
+            type="submit"
+            className="px-6 py-3 bg-white text-indigo-600 rounded-lg font-semibold hover:bg-gray-200 transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer className="px-8 py-10 bg-gray-900 text-gray-300 text-center">
+        <p>&copy; {new Date().getFullYear()} Hassan’s Blog. All rights reserved.</p>
       </footer>
-    </div>
+    </main>
   );
-}
+};
+
+export default BlogPage;
